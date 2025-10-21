@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Webduino Blockly - 按鈕</title>
+  <!-- webduino -->
+  <script src="https://blocklypro.webduino.io/node_modules/jquery/dist/jquery.min.js?rev=2f6b11a7e914718e0290410e85366fe9"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/webduino-all-0.4.20.min.js?rev=4426739c00d85325cb2d3d701fa50666"></script>
+  <script src="https://blocklypro.webduino.io/dist/webduino-blockly.min.js?rev=a58c17a279091d8dc64355122211c460"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/firebase.min.js?rev=c0bfd493efd477d098a4ae9e92b13880"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/runtime.min.js?rev=683a69503433786202911b4d9f766100"></script>
+  
+<style type="text/css">
+#start{
+  font-size:30px;
+  display:block;
+  padding:10px;
+  margin:10px auto;
+}
+#start.go{
+  display:none;
+}
+#npc, #user{
+  transition:.3s;
+}
+#npc img{
+  width:100px;
+  transform:scaleX(-1);
+}
+#user img{
+  width:100px;
+  transform:scaleX(-1);
+}
+</style>
+
+<script language="JavaScript">
+
+boardReady('nbQD', function (board) {
+  board.samplingInterval = 20;
+  button = getButton(board, 11);
+  
+var btnGameNpcShow_ = document.getElementById("npcshow"),
+    btnGameUserShow_ = document.getElementById("usershow"),
+    btnGameNpc_ = document.getElementById("npc"),
+    btnGameUser_ = document.getElementById("user"),
+    btnGameNpcImg_ = document.getElementById("npcimg"),
+    btnGameUserImg_ = document.getElementById("userimg"),
+    btnGameGoal_ = document.getElementById("goal"),
+    btnGameStart_ = document.getElementById("start"),
+    btnGameTimer_,
+    btnGameA_ = 0,
+    btnGameB_ = 0,
+    btnGameDistance_ = 400,
+    btnGameNpcSpeed_ = 2,
+    btnGameUserSpeed_;
+
+  btnGameStart_.className = "";
+  btnGameNpcImg_.setAttribute("src","http://webduinoio.github.io/webduino-blockly/media/tutorials/run-cat.gif");
+  btnGameUserImg_.setAttribute("src","http://webduinoio.github.io/webduino-blockly/media/tutorials/run-lion.gif");
+  btnGameGoal_.innerHTML = btnGameDistance_;
+  btnGameStart_.addEventListener("click",go);
+
+  function go(){
+    btnGameStart_.className = "go";
+    btnGameA_ = 0;
+    btnGameB_ = 0;
+      button.on("pressed",function(){
+      console.log("pressed");
+              btnGameA_ = btnGameA_ + 6;
+            btnGameUserShow_.innerHTML = btnGameA_;
+            btnGameUser_.style.marginLeft = btnGameA_+"px";
+            if(btnGameA_>=btnGameDistance_){
+              alert("你跑贏了！");
+              stop();
+            }
+
+    });
+    btnGameTimer_ = setInterval(function(){
+      btnGameB_ = btnGameB_ + btnGameNpcSpeed_;
+      btnGameNpcShow_.innerHTML = btnGameB_;
+      btnGameNpc_.style.marginLeft = btnGameB_+"px";
+      if(btnGameB_>=btnGameDistance_){
+        alert("貓仔跑贏了！");
+        stop();
+      }
+    },120);
+
+    function stop(){
+      clearInterval(btnGameTimer_);
+      btnGameA_ = 0;
+      btnGameB_ = 0;
+      btnGameNpcShow_.innerHTML = 0;
+      btnGameUserShow_.innerHTML = 0;
+      btnGameNpc_.style.marginLeft = 0;
+      btnGameUser_.style.marginLeft = 0;
+      btnGameStart_.className = "";
+      button.removeAllListeners("pressed");
+      button.removeAllListeners("repressed");
+      button.removeAllListeners("longPress");
+    }
+  }
+
+});
+
+</script>
+</head>
+
+<body>
+<input type ="button" onClick="history.back()" value="回上一頁"></input><strong> 嵌入式系統 雲端控制元件測試</strong>
+<p>範例：按鈕和電腦賽跑</p>
+<p>空腳=3.3、上連腳=6、下連腳=電阻、GND=電阻</p>
+  先到 <span id="goal">200</span> 的贏
+  <br><br>
+  電腦：<span id="npcshow">0</span>
+  <br>
+  玩家：<span id="usershow">0</span> 
+  <br>
+  <br>
+  <div id="npc"><img id="npcimg" src="run-cat.gif"></div>
+  <div id="user"><img id="userimg" src="run-lion.gif"></div>  
+  <button id="start" class="go">比賽開始</button> 
+</body>
+
+</html>

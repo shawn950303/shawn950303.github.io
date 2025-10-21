@@ -1,0 +1,65 @@
+﻿<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>S-RFID</title>
+  <!-- webduino -->
+  <script src="https://blocklypro.webduino.io/node_modules/jquery/dist/jquery.min.js?rev=2f6b11a7e914718e0290410e85366fe9"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/webduino-all-0.4.20.min.js?rev=4426739c00d85325cb2d3d701fa50666"></script>
+  <script src="https://blocklypro.webduino.io/dist/webduino-blockly.min.js?rev=a58c17a279091d8dc64355122211c460"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/firebase.min.js?rev=c0bfd493efd477d098a4ae9e92b13880"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/runtime.min.js?rev=683a69503433786202911b4d9f766100"></script>
+  <script src="https://blocklypro.webduino.io/node_modules/webduino-module-rfid/RFID.js"></script>
+  <script src="https://blocklypro.webduino.io/node_modules/webduino-module-rfid/RFID-blockly.js"></script>
+
+  
+  <style type="text/css">
+	#demo-area-01-show { font-size: 36px; pointer-events: auto!important; }
+  </style>
+
+</head>
+
+<body>
+
+<input type ="button" onClick="history.back()" value="回上一頁"></input><strong> 物聯裝置應用 雲端控制元件測試</strong>
+<p>範例：Smart RFID 感應回應文字</p>
+<p>腳位：RFID，SDA 15、SCK 14、MOSI 13、MISO 12、3.3V、GND</p>
+  <div><span id="demo-area-01-show">請靠近RFID感應裝置</span></div>
+  <button id="btn1" style="width:40px;height:40px;font-size:20px;background-color:#F00;">　</button>
+  <button id="btn2" style="width:40px;height:40px;font-size:20px;background-color:#F60;">　</button>
+  <button id="btn3" style="width:40px;height:40px;font-size:20px;background-color:#FF0;">　</button>
+  <button id="btn4" style="width:40px;height:40px;font-size:20px;background-color:#0F0;">　</button>
+  <button id="btn5" style="width:40px;height:40px;font-size:20px;background-color:#09F;">　</button>
+  <button id="btn6" style="width:40px;height:40px;font-size:20px;background-color:#00F;">　</button>
+  <button id="btn7" style="width:40px;height:40px;font-size:20px;background-color:#60C;">　</button>
+  <button id="btn8" style="width:40px;height:40px;font-size:20px;background-color:#000;">　</button>
+  <button id="btn9" style="width:40px;height:40px;font-size:20px;background-color:#FFF;">　</button>
+<br>
+
+</body>
+
+<script>
+var rfid;
+boardReady({board: 'Smart', device: '10QegYLy', transport: 'mqtt'}, function (board) {
+  board.samplingInterval = 50;
+  rfid = getRFID(board);
+  rfid.read();
+  rfid.on("enter",function(_uid){
+    rfid._uid = _uid;
+    document.getElementById('demo-area-01-show').innerHTML = rfid._uid;
+    if(rfid._uid == '60E041D5'){
+      document.getElementById('demo-area-01-show').innerHTML = ([rfid._uid,("<br/>"),'【白色卡片】'].join(''));
+    }
+    if(rfid._uid == 'B6A2C33B'){
+      document.getElementById('demo-area-01-show').innerHTML = ([rfid._uid,("<br/>"),'【藍色感應扣】'].join(''));
+    }
+    if(rfid._uid == 'B7933FD0'){
+      document.getElementById('demo-area-01-show').innerHTML = ([rfid._uid,("<br/>"),'【David的手錶】'].join(''));
+    }
+  });
+});
+
+</script>
+
+</html>

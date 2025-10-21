@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Webduino Blockly - 超音波傳感器</title>
+  <!-- webduino -->
+<style type="text/css">
+#show{
+  font-size:50px;
+}
+</style>
+  <script src="https://blocklypro.webduino.io/node_modules/jquery/dist/jquery.min.js?rev=2f6b11a7e914718e0290410e85366fe9"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/webduino-all-0.4.20.min.js?rev=4426739c00d85325cb2d3d701fa50666"></script>
+  <script src="https://blocklypro.webduino.io/dist/webduino-blockly.min.js?rev=a58c17a279091d8dc64355122211c460"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/firebase.min.js?rev=c0bfd493efd477d098a4ae9e92b13880"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/runtime.min.js?rev=683a69503433786202911b4d9f766100"></script>
+
+</head>
+
+<body>
+
+<input type ="button" onclick="history.back()" value="回上一頁"></input><strong> 嵌入式系統 雲端控制元件測試</strong>
+<p>範例：在雲端顯示超音波偵測距離 (cm)，偵測距離在20cm內亮燈。</p>
+<p>vcc=3.3、Trig=11、Echo=10、G=GDN、正=6、負=GDN</p>
+ <center><div id="show">0</div>
+ <img name="light" src="light_off.jpg" style="width:100px;height:125px;"></center>
+</body>
+
+<script language="JavaScript">
+
+  var ultrasonic;
+  var led;
+
+boardReady('nbQD', function (board) {
+  board.samplingInterval = 20;
+  led = getLed(board, 6);
+  led.off();
+  ultrasonic = getUltrasonic(board, 11, 10);
+  ultrasonic.ping(function(cm){
+    console.log(ultrasonic.distance);
+    document.getElementById("show").innerHTML = ultrasonic.distance;
+	if (ultrasonic.distance < 20) {
+      led.on();
+	  light.src='light_on.jpg';
+    } else {
+      led.off();
+	  light.src='light_off.jpg';
+    }
+  }, 500);
+});
+
+</script>
+
+</html>

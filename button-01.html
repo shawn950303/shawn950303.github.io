@@ -1,0 +1,56 @@
+<html>
+
+<head>
+  <meta charset="big5">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>David 按鈕 01</title>
+  <!-- webduino -->
+  <script src="https://blocklypro.webduino.io/node_modules/jquery/dist/jquery.min.js?rev=2f6b11a7e914718e0290410e85366fe9"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/webduino-all-0.4.20.min.js?rev=4426739c00d85325cb2d3d701fa50666"></script>
+  <script src="https://blocklypro.webduino.io/dist/webduino-blockly.min.js?rev=a58c17a279091d8dc64355122211c460"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/firebase.min.js?rev=c0bfd493efd477d098a4ae9e92b13880"></script>
+  <script src="https://blocklypro.webduino.io/dist/lib/runtime.min.js?rev=683a69503433786202911b4d9f766100"></script>
+<style type="text/css">
+#show{
+  font-size:120px;
+}
+</style>
+
+<script language="JavaScript">
+
+var button;
+
+
+boardReady('nbQD', function (board) {
+  /* board.systemReset(); */
+  board.samplingInterval = 20;
+  button = getButton(board, 11);
+  button.on("pressed",function(){
+    console.log("pressed");
+      document.getElementById("show").innerHTML = '按下';
+
+  });
+  button.on("released",function(){
+    console.log("released");
+      document.getElementById("show").innerHTML = '放開';
+
+  });
+  button.on("longPress",function(){
+    console.log("longPress");
+      document.getElementById("show").innerHTML = '長按';
+  });
+
+});
+</script>
+
+
+</head>
+
+<body>
+<input type ="button" onClick="history.back()" value="回上一頁"></input><strong> 物聯裝置應用 雲端控制元件測試</strong>
+<p>範例：偵測按鈕狀態</p>
+<p>空腳=3.3、上連腳=11、下連腳=電阻、GND=電阻</p>
+  <div id="show">放開</div>
+</body>
+
+</html>
